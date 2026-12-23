@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site } from "../../site.config";
+---
+
+<BaseLayout
+  title={`Credit Card Tracker — ${site.name}`}
+  description="How a local Gmail-to-HTML credit card tracker got built, used, and shared with friends — without putting personal statements on the internet."
+  current="work"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="section-label">Case study</p>
+      <h1>Credit Card Tracker</h1>
+      <p>
+        A local tool that turns credit-card statement emails into one readable report —
+        utilization, fees, and milestone progress — without uploading your numbers to a SaaS.
+      </p>
+      <div class="stack-meta">
+        <span>Python</span>
+        <span>Gmail API</span>
+        <span>Local HTML report</span>
+        <span>2026</span>
+      </div>
+    </div>
+  </header>
+
+  <article class="wrap prose">
+    <h2>The problem</h2>
+    <p>
+      Credit cards are easy to open and hard to track as a set. Annual fees hide in
+      statements. Milestone spends sit in different banks’ PDFs. Spreadsheets rot the moment
+      you miss a month. I wanted one pass: pull what’s already in Gmail, parse what matters,
+      open a report in the browser.
+    </p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>Authenticates to Gmail with a desktop OAuth client (read-only).</li>
+      <li>Finds statement PDFs, downloads them locally under your control.</li>
+      <li>Builds a single HTML report you open on your machine.</li>
+      <li>Keeps credentials and statement files out of any public repo.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>What stays private</strong>
+      <p style="margin: 0">
+        Real balances, card numbers, statement PDFs, OAuth tokens, and password stores never
+        belong on this website or in a public GitHub repo. The public version — when published —
+        will ship with sample data and a setup guide only.
+      </p>
+    </div>
+
+    <h2>How I maintain it</h2>
+    <p>
+      It’s a folder on my desktop, a small virtualenv, and a script I re-run when statements
+      land. No server to babysit. When friends wanted to try it, the hard part wasn’t the
+      Python — it was the Google Cloud / Gmail API setup. That’s the part a clear SOP (and
+      eventually a sanitized repo) has to nail.
+    </p>
+
+    <h2>What I’d show next</h2>
+    <ul>
+      <li>A redacted screenshot strip of the report UI (no real figures).</li>
+      <li>A public GitHub repo with mock statements and install steps for Mac/Windows.</li>
+      <li>Short blog posts on fee vs benefit math and milestone tracking habits.</li>
+    </ul>
+
+    <p style="margin-top: 2.5rem">
+      <a class="btn btn-primary" href="/">Back home</a>
+      <a class="btn btn-ghost" href="/writing" style="margin-left: 0.5rem">Writing</a>
+    </p>
+  </article>
+</BaseLayout>

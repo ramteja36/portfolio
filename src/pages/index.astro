@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../site.config";
+---
+
+<BaseLayout title={`${site.name} — Tools & notes`} current="home">
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-orb"></div>
+      <aside class="hero-panel">
+        <p class="meta">
+          Local tool
+          <strong>Credit Card Tracker</strong>
+        </p>
+        <div class="bars">
+          <div class="bar"><span style="--w: 86%; --d: 0.4s"></span></div>
+          <div class="bar"><span style="--w: 62%; --d: 0.55s"></span></div>
+          <div class="bar"><span style="--w: 74%; --d: 0.7s"></span></div>
+          <div class="bar"><span style="--w: 48%; --d: 0.85s"></span></div>
+        </div>
+        <p class="meta">Utilization · fees · milestones</p>
+      </aside>
+    </div>
+
+    <div class="hero-copy">
+      <h1 class="brand">{site.name}</h1>
+      <p class="headline">{site.tagline}</p>
+      <p class="lede">
+        Portfolio of projects I actually maintain — starting with a credit-card tracker
+        friends asked to try — plus notes on how money tools and data workflows get built.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">See the work</a>
+        <a class="btn btn-ghost" href="/projects/credit-card-tracker">Credit Card Tracker</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <p class="section-label">Selected work</p>
+      <h2 class="section-title" id="work-title">One project, explained properly</h2>
+      <p class="section-lead">
+        Most resumes list tools. This site starts with something I use: a local Python
+        report that pulls statements and surfaces what matters before fees and milestones slip.
+      </p>
+
+      <article class="feature">
+        <div class="feature-visual" aria-hidden="true">
+          <div class="shine"></div>
+          <div class="mock">
+            <h3>FY spend snapshot</h3>
+            <div class="row">
+              <span>Bank A · Card 1</span>
+              <span>68%</span>
+            </div>
+            <div class="pill-line" style="--p: 68%"></div>
+            <div class="row">
+              <span>Bank B · Card 2</span>
+              <span>41%</span>
+            </div>
+            <div class="pill-line" style="--p: 41%"></div>
+            <div class="row">
+              <span>Bank C · Card 3</span>
+              <span>92%</span>
+            </div>
+            <div class="pill-line" style="--p: 92%"></div>
+          </div>
+        </div>
+        <div class="feature-copy">
+          <p class="kicker">Case study</p>
+          <h2>Credit Card Tracker</h2>
+          <p>
+            Gmail → statement PDFs → a single HTML report. Built for myself first, then
+            cleaned up enough that friends without an LLM could follow a setup path. Personal
+            numbers stay local; the story and the approach live here.
+          </p>
+          <a class="link-arrow" href="/projects/credit-card-tracker">
+            Read the case study <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="writing" aria-labelledby="writing-title">
+    <div class="wrap">
+      <p class="section-label">Writing</p>
+      <h2 class="section-title" id="writing-title">Notes when there’s something to say</h2>
+      <div class="notes-empty">
+        <p>
+          <strong>Coming next.</strong>
+          Short pieces on card milestones, fee math, and how personal tools stay maintainable.
+          No fake archive — the first post ships when it’s worth reading.
+        </p>
+        <p style="margin-top: 1rem">
+          <a href="/writing">Writing index →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
