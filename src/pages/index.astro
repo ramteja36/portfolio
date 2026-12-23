@@ -6,20 +6,10 @@ import { site } from "../site.config";
 <BaseLayout title={`${site.name} — Tools & notes`} current="home">
   <section class="hero" aria-label="Introduction">
     <div class="hero-visual" aria-hidden="true">
-      <div class="hero-orb"></div>
-      <aside class="hero-panel">
-        <p class="meta">
-          Local tool
-          <strong>Credit Card Tracker</strong>
-        </p>
-        <div class="bars">
-          <div class="bar"><span style="--w: 86%; --d: 0.4s"></span></div>
-          <div class="bar"><span style="--w: 62%; --d: 0.55s"></span></div>
-          <div class="bar"><span style="--w: 74%; --d: 0.7s"></span></div>
-          <div class="bar"><span style="--w: 48%; --d: 0.85s"></span></div>
-        </div>
-        <p class="meta">Utilization · fees · milestones</p>
-      </aside>
+      <div class="hero-shape">
+        <div class="slash"></div>
+        <p class="mark">Built to be used, not just demoed.</p>
+      </div>
     </div>
 
     <div class="hero-copy">
@@ -47,7 +37,7 @@ import { site } from "../site.config";
 
       <article class="feature">
         <div class="feature-visual" aria-hidden="true">
-          <div class="shine"></div>
+          <div class="band"></div>
           <div class="mock">
             <h3>FY spend snapshot</h3>
             <div class="row">
