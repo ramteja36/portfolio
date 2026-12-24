@@ -8,7 +8,7 @@ import { site } from "../site.config";
     <div class="hero-visual" aria-hidden="true">
       <div class="hero-shape">
         <div class="slash"></div>
-        <p class="monogram">RT</p>
+        <div class="shape-lines" aria-hidden="true"></div>
       </div>
     </div>
 
@@ -17,13 +17,9 @@ import { site } from "../site.config";
         <span class="pulse-dot" aria-hidden="true"></span>
         Personal site · 2026
       </p>
-      <h1 class="brand">{site.name}</h1>
+      <h1 class="hero-title">{site.headline}</h1>
       <div class="brand-rule" aria-hidden="true"><span></span></div>
-      <p class="headline">{site.tagline}</p>
-      <p class="lede">
-        A quiet place for work worth showing — starting with a credit card tracker I
-        built for myself, then shared with friends.
-      </p>
+      <p class="lede">{site.tagline}</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#work">See the work</a>
         <a class="btn btn-ghost" href="/projects/credit-card-tracker">Credit Card Tracker</a>
