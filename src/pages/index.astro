@@ -10,10 +10,24 @@ import { site } from "../site.config";
         <div class="slash"></div>
         <p class="monogram">RT</p>
       </div>
+      <svg class="hero-scribble" viewBox="0 0 600 200" fill="none" aria-hidden="true">
+        <path
+          class="draw-path"
+          d="M20 140 C 120 40, 220 180, 320 90 S 500 40, 580 110"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+        ></path>
+      </svg>
     </div>
 
     <div class="hero-copy">
+      <p class="hero-eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Personal site · 2026
+      </p>
       <h1 class="brand">{site.name}</h1>
+      <div class="brand-rule" aria-hidden="true"><span></span></div>
       <p class="headline">{site.tagline}</p>
       <p class="lede">
         A quiet place for work worth showing — starting with a credit card tracker I
@@ -22,6 +36,23 @@ import { site } from "../site.config";
       <div class="cta-row">
         <a class="btn btn-primary" href="#work">See the work</a>
         <a class="btn btn-ghost" href="/projects/credit-card-tracker">Credit Card Tracker</a>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Python</span><span>·</span>
+        <span>Gmail API</span><span>·</span>
+        <span>Local tools</span><span>·</span>
+        <span>Credit cards</span><span>·</span>
+        <span>Writing</span><span>·</span>
+        <span>Side projects</span><span>·</span>
+        <span>Python</span><span>·</span>
+        <span>Gmail API</span><span>·</span>
+        <span>Local tools</span><span>·</span>
+        <span>Credit cards</span><span>·</span>
+        <span>Writing</span><span>·</span>
+        <span>Side projects</span><span>·</span>
       </div>
     </div>
   </section>
@@ -83,7 +114,7 @@ import { site } from "../site.config";
           Short pieces on card milestones, fee math, and how personal tools stay maintainable.
           No fake archive — the first post ships when it’s worth reading.
         </p>
-        <p style="margin-top: 1rem">
+        <p class="notes-link">
           <a href="/writing">Writing index →</a>
         </p>
       </div>
