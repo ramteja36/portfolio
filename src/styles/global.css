@@ -10,8 +10,8 @@
   --accent-deep: #b52d1e;
   --accent-soft: #ffd8d2;
   --signal: #c8f135;
-  --font-display: "Syne", sans-serif;
-  --font-body: "Outfit", sans-serif;
+  --font-display: "DM Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --max: 1240px;
 }
@@ -189,8 +189,8 @@ a:hover {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(90% 70% at 88% 18%, rgba(200, 241, 53, 0.35), transparent 55%),
-    radial-gradient(70% 55% at 12% 78%, rgba(226, 61, 42, 0.16), transparent 50%),
+    radial-gradient(90% 70% at 88% 18%, rgba(200, 241, 53, 0.22), transparent 55%),
+    radial-gradient(70% 55% at 12% 78%, rgba(226, 61, 42, 0.12), transparent 50%),
     linear-gradient(155deg, #ebe7df 0%, #f3f1ec 45%, #ddd6c8 100%);
 }
 
@@ -198,22 +198,24 @@ a:hover {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.55;
+  opacity: 0.4;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
   pointer-events: none;
 }
 
+/* Repeating line pattern — not a freehand scribble */
 .hero-visual::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(rgba(18, 17, 15, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 17, 15, 0.05) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 75% 65% at 75% 35%, #000 15%, transparent 72%);
-  animation: grid-drift 32s linear infinite;
+  background-image: repeating-linear-gradient(
+    -18deg,
+    transparent 0 14px,
+    rgba(18, 17, 15, 0.055) 14px 15px
+  );
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 72%, transparent 100%);
+  animation: pattern-shift 40s linear infinite;
 }
 
 .hero-shape {
@@ -248,9 +250,9 @@ a:hover {
   margin: 0;
   color: #faf9f6;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(5rem, 12vw, 8rem);
-  letter-spacing: -0.06em;
+  letter-spacing: -0.05em;
   line-height: 0.85;
 }
 
@@ -263,22 +265,6 @@ a:hover {
   background: var(--accent);
   clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%);
   animation: slash-pulse 3.5s var(--ease) infinite alternate;
-}
-
-.hero-scribble {
-  position: absolute;
-  left: clamp(1rem, 6vw, 5rem);
-  bottom: 18%;
-  width: min(42vw, 420px);
-  color: var(--accent);
-  opacity: 0.85;
-  pointer-events: none;
-}
-
-.draw-path {
-  stroke-dasharray: 900;
-  stroke-dashoffset: 900;
-  animation: draw-line 2.2s var(--ease) 0.35s forwards;
 }
 
 .hero-copy {
@@ -316,10 +302,10 @@ a:hover {
 .brand {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(4.2rem, 14vw, 9rem);
   line-height: 0.9;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.05em;
   max-width: 9ch;
   animation: rise 0.9s var(--ease) 0.05s both;
 }
@@ -678,18 +664,12 @@ a:hover {
   }
 }
 
-@keyframes grid-drift {
+@keyframes pattern-shift {
   from {
-    background-position: 0 0, 0 0;
+    background-position: 0 0;
   }
   to {
-    background-position: 72px 72px, 72px 72px;
-  }
-}
-
-@keyframes draw-line {
-  to {
-    stroke-dashoffset: 0;
+    background-position: 80px 0;
   }
 }
 
@@ -737,10 +717,6 @@ a:hover {
     translate: 0 0;
     right: -4%;
     opacity: 0.9;
-  }
-
-  .hero-scribble {
-    display: none;
   }
 
   .brand {
